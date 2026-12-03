@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # Stay on PHP 8.4: take new digests of php:8.4-fpm, not a move to 8.5.
+      - dependency-name: php
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
